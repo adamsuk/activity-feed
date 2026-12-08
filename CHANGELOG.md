@@ -11,6 +11,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## 2026-12-08 (attest the worker bundle)
+
+### Added
+
+- The `Build` job of `deploy.yml` attests `bundle/index.js` with `actions/attest-build-provenance` (`id-token: write` and `attestations: write` on that job only). The `Deploy` job runs `gh attestation verify bundle/index.js --repo adamsuk/activity-feed` after the digest check and before anything is uploaded to Cloudflare. Harden-Runner allowlists gain the Sigstore and attestation endpoints (#52).
+
 ## 2026-11-12 (block egress on every job)
 
 ### Changed
