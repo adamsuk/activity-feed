@@ -42,7 +42,7 @@ jobs:
     outputs:
       digest: ${{ steps.digest.outputs.sha256 }}
     steps:
-      - uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           # The allowlist is the recommended policy of this job in run 43241952589
           # (https://app.stepsecurity.io/github/adamsuk/activity-feed/actions/runs/43241952589).
@@ -52,7 +52,7 @@ jobs:
             registry.npmjs.org:443
             sparrow.cloudflare.com:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - name: Test
@@ -88,7 +88,7 @@ jobs:
     steps:
       # The allowlist is the recommended policy of this job in run 43177918906
       # (https://app.stepsecurity.io/github/adamsuk/activity-feed/actions/runs/43177918906).
-      - uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -99,7 +99,7 @@ jobs:
             sparrow.cloudflare.com:443
       # Checked out for wrangler.toml (bindings, KV, cron triggers, vars) and scripts/gradual-deploy.sh.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
