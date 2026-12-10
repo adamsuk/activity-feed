@@ -11,6 +11,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## 2026-12-09
+
+### Fixed
+
+- Goodreads: numeric HTML entities above `0x10FFFF` (such as `&#1114112;`) are left as text instead of throwing a `RangeError`, so one odd title no longer fails the whole load (#25).
+
 ## 2026-11-12 (block egress on every job)
 
 ### Changed
