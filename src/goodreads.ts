@@ -31,10 +31,15 @@ function clean(value: string, max: number): string {
   return value.replace(/[\u0000-\u001F]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 }
 
+/** The character for a code point, or the original entity text when it is not a valid one. */
+function codePoint(n: number, fallback: string): string {
+  return Number.isInteger(n) && n >= 0 && n <= 0x10ffff ? String.fromCodePoint(n) : fallback;
+}
+
 function decode(value: string): string {
   return value
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, digits: string) => String.fromCodePoint(Number(digits)))
+    .replace(/&#x([0-9a-f]+);/gi, (entity, hex: string) => codePoint(parseInt(hex, 16), entity))
+    .replace(/&#(\d+);/g, (entity, digits: string) => codePoint(Number(digits), entity))
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, "\"")

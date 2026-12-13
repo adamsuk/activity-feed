@@ -265,3 +265,17 @@ test("the newest updates win the spare places whichever account they come from",
   assert.equal(snapshot.activity.filter((item) => item.value.endsWith("8 Oct")).length, 10);
   assert.equal(snapshot.activity.filter((item) => item.value.endsWith("1 Oct")).length, 8);
 });
+
+test("out-of-range numeric entities stay as text and keep the rest of the page", () => {
+  const books = booksFromProfile(profileHtml(
+    row({ id: "1", title: "Bad &#1114112; &#xFFFFFFFF; title" })
+    + row({ id: "2", title: "Fine &#x1F600; &#39; &amp;" }),
+  ), NOW);
+  assert.deepEqual(books.map((book) => book.title), ["Bad &#1114112; &#xFFFFFFFF; title", "Fine \u{1F600} ' &"]);
+  const updates = statusUpdatesFromPage(
+    statusRow({ id: "2", book: "11", header: "is on page 1 of", stamp: "Sep 02, 2026 05:28AM" }).replace("Cakes &amp; Ale", "Odd &#1114112;")
+    + statusRow({ id: "1", book: "12", header: "is on page 2 of", stamp: "Aug 30, 2026 11:05PM" }),
+  );
+  assert.equal(updates.length, 2);
+  assert.equal(updates[0].title, "Odd &#1114112;");
+});
