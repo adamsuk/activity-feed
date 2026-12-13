@@ -3,7 +3,7 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## 2026-12-08 (attest the worker bundle)
+## 2026-12-13 (attest the worker bundle)
 
 ### Added
 
@@ -112,7 +112,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Goodreads from the provider list so it's no longer in the active providers feeds output.
 
-
 ## 2026-10-29 (goodreads)
 
 ### Added
@@ -135,7 +134,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   anonymous source for them. The published block still renders a cached
   `finished` book, so nothing breaks if one is already stored.
 ### Fixed
-
 
 - Goodreads activity is back in the feed (#19). The provider read
   `review/list_rss`, which Goodreads has retired: every form of it now answers
