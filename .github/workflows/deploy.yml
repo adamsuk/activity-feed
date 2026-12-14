@@ -39,6 +39,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     name: Build
+    # The only job that can mint an attestation: id-token for the Sigstore certificate,
+    # attestations to store it. Job-level permissions replace the top-level ones, so contents is repeated.
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     outputs:
       digest: ${{ steps.digest.outputs.sha256 }}
     steps:
@@ -48,9 +54,13 @@ jobs:
           # (https://app.stepsecurity.io/github/adamsuk/activity-feed/actions/runs/43241952589).
           egress-policy: block
           allowed-endpoints: >
+            api.github.com:443
+            fulcio.githubapp.com:443
             github.com:443
             registry.npmjs.org:443
             sparrow.cloudflare.com:443
+            timestamp.githubapp.com:443
+            tuf-repo.github.com:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -67,6 +77,11 @@ jobs:
           mkdir bundle
           cp dist/index.js bundle/index.js
           echo "sha256=$(sha256sum bundle/index.js | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Attest the bundle build provenance
+        # No continue-on-error: a build that cannot be attested must not reach the deploy job.
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: bundle/index.js
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: worker-bundle-${{ github.sha }}
@@ -94,9 +109,11 @@ jobs:
           allowed-endpoints: >
             activities.sradams.co.uk:443
             api.cloudflare.com:443
+            api.github.com:443
             github.com:443
             registry.npmjs.org:443
             sparrow.cloudflare.com:443
+            tuf-repo.github.com:443
       # Checked out for wrangler.toml (bindings, KV, cron triggers, vars) and scripts/gradual-deploy.sh.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -112,6 +129,11 @@ jobs:
         run: |
           test -n "$EXPECTED_SHA256"
           echo "${EXPECTED_SHA256}  bundle/index.js" | sha256sum --check --strict
+      - name: Verify the bundle attestation
+        # Fails the job, so nothing is uploaded, unless the bundle was attested by this repo's workflow.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh attestation verify bundle/index.js --repo adamsuk/activity-feed
       # The credential is written once and reused by alias on the steps that call Cloudflare.
       # The guardrail probes the public URL and never sees it.
       - name: Record the stable version and upload the new one
