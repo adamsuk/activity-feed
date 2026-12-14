@@ -70,6 +70,12 @@ export interface Env {
   LASTFM_API_KEY?: string;
   /** Optional secret. Lets the Last.fm card embed a YouTube video of the top track. */
   YOUTUBE_API_KEY?: string;
+  /** Secret. Shared secret Cloudflare sends in the cf-webhook-auth header. Unset means the alert relay rejects everything. */
+  ALERT_WEBHOOK_SECRET?: string;
+  /** Secret. GitHub token allowed to create issues in the alert repo. */
+  ALERT_GITHUB_TOKEN?: string;
+  /** owner/repo that receives alert issues. Defaults to adamsuk/activity-feed. */
+  ALERT_GITHUB_REPO?: string;
   /** Last.fm username. Defaults to scotty-bob. */
   LASTFM_USER?: string;
 }

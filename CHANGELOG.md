@@ -11,6 +11,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## 2026-12-14
+
+### Added
+
+- Alert relay: `POST /alert` receives Cloudflare Workers Observability alert webhooks (secret in `cf-webhook-auth`) and opens one `factory` / `factory:triage` issue per distinct alert, with the payload fenced as untrusted text. Setup is in `docs/alert-relay.md` (#56).
+
 ## 2026-12-09
 
 ### Fixed
