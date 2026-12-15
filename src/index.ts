@@ -1,5 +1,6 @@
 import type { FetchImpl, Provider } from "./provider.ts";
 import { providers } from "./providers.ts";
+import { handleAlert } from "./alert-relay.ts";
 import type { Env } from "./types.ts";
 
 const SYNC_BACKOFF_MS = 5 * 60 * 1000;
@@ -155,6 +156,10 @@ export async function handleRequest(
 
   if (path === "/feed.json" && request.method === "GET") {
     return json(await serveFeed(env, fetchImpl), cors(request, env));
+  }
+
+  if (path === "/alert") {
+    return handleAlert(request, env, fetchImpl);
   }
 
   if (path === "/" && request.method === "GET") {
