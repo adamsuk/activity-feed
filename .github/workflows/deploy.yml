@@ -42,7 +42,7 @@ jobs:
     outputs:
       digest: ${{ steps.digest.outputs.sha256 }}
     steps:
-      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           # The allowlist is the recommended policy of this job in run 43241952589
           # (https://app.stepsecurity.io/github/adamsuk/activity-feed/actions/runs/43241952589).
@@ -88,7 +88,7 @@ jobs:
     steps:
       # The allowlist is the recommended policy of this job in run 43177918906
       # (https://app.stepsecurity.io/github/adamsuk/activity-feed/actions/runs/43177918906).
-      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: block
           allowed-endpoints: >
