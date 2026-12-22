@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: adamsuk/gh-factory/.github/workflows/size-label.yml@04f58a65da2b047a7a84f7a951da303be5dd02cb
+    uses: adamsuk/gh-factory/.github/workflows/size-label.yml@15da46d79ab16b8a60297698537ec2d83c490c08
     with:
       xs_lines: 10
       s_lines: 50
